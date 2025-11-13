@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chasma Pasal | Premium Eyewear Nepal</title>
+    
+    <!-- NEW: Nepal Flag Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 880 1080'><path fill='%23DC143C' d='m0 0 660 528-660 528V0z'/><path fill='%23DC143C' d='m0 0 880 660-440 440-440-352V0z'/><path fill='%23FFF' d='m0 0 880 660-440 440z' stroke='%23003893' stroke-width='40'/><circle cx='440' cy='858' r='132' fill='%23FFF'/><circle cx='440' cy='858' r='110' fill='%23003893'/><path fill='%23FFF' d='m440 792 22 44-57-17-58 17 22-44-36-36 57 11 36-52 11 57 58-11-36 36z'/><path fill='%23FFF' d='m440 462 88 66-110 22-66-88 22 110-88-66 66 88-22-110z'/></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0a0a0a; --secondary-color: #f8f9fa;
+            --accent-color: #e4a853; --text-color: #333;
+            --card-bg: #ffffff; --border-radius: 8px;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05); --header-height: 70px;
+            --danger-color: #e74c3c;
+            --success-color: #28a745; /* NEW */
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; background-color: var(--secondary-color); color: var(--text-color); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        img { max-width: 100%; display: block; }
+        button { font-family: inherit; cursor: pointer; }
+
+        /* --- Header & Nav --- */
+        .main-header {
+            background: var(--card-bg); padding: 0 20px; height: var(--header-height);
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow);
+        }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+        .main-nav { display: none; }
+        .main-nav ul { list-style: none; display: flex; gap: 1rem; }
+        .main-nav a { color: var(--text-color); text-decoration: none; font-weight: 600; transition: color 0.3s ease; }
+        .main-nav a:hover { color: var(--accent-color); }
+
+        .header-controls { display: flex; align-items: center; gap: 1.5rem; }
+        .cart-icon { position: relative; cursor: pointer; color: var(--primary-color); }
+        .cart-icon svg { width: 28px; height: 28px; }
+        .cart-count {
+            position: absolute; top: -5px; right: -8px; background-color: var(--accent-color);
+            color: var(--primary-color); border-radius: 50%; width: 20px; height: 20px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 0.75rem; font-weight: 700;
+        }
+
+        .hamburger-icon { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger-icon span { height: 3px; width: 25px; background-color: var(--primary-color); border-radius: 3px; }
+        .mobile-nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.95);
+            z-index: 1100; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transform: translateX(100%); transition: transform 0.4s ease-in-out;
+        }
+        .mobile-nav.open { transform: translateX(0); }
+        .mobile-nav ul { list-style: none; text-align: center; }
+        .mobile-nav li { margin: 2rem 0; }
+        .mobile-nav a { color: white; text-decoration: none; font-size: 2rem; font-weight: 600; }
+        .close-icon { position: absolute; top: 25px; right: 25px; color: white; font-size: 3rem; cursor: pointer; }
+
+        /* --- Hero --- */
+        .hero {
+            height: 60vh; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1577803645773-f96470509666?q=80') center/cover no-repeat;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; padding: 0 20px;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 0.5rem; }
+        .hero p { font-size: 1.2rem; font-weight: 300; margin-bottom: 2rem; max-width: 600px; }
+        .cta-button {
+            background: var(--accent-color); color: var(--primary-color); padding: 12px 25px;
+            text-decoration: none; font-weight: 600; border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; border: none;
+        }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .cta-button:disabled { background-color: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* --- Favorites & Product Sections --- */
+        .favorites-section, .product-section { padding: 4rem 0; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--primary-color); }
+        .product-layout { display: flex; gap: 2rem; align-items: flex-start; }
+        
+        /* --- Filter Sidebar --- */
+        .filter-sidebar {
+            width: 250px; background: var(--card-bg); padding: 1.5rem; border-radius: var(--border-radius);
+            box-shadow: var(--shadow); position: sticky; top: calc(var(--header-height) + 20px);
+            display: none; /* Hidden on mobile */
+        }
+        .filter-group { margin-bottom: 2rem; }
+        .filter-group h3 { font-size: 1.1rem; margin-bottom: 1rem; border-bottom: 2px solid var(--secondary-color); padding-bottom: 0.5rem; }
+        .filter-group label { display: block; margin-bottom: 0.5rem; cursor: pointer; }
+        .filter-group input[type="text"] { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        
+        .price-input-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.9rem; font-weight: 600; }
+        .price-slider-container { position: relative; height: 5px; background: #ddd; border-radius: 5px; }
+        .price-slider-fill { position: absolute; height: 100%; background: var(--accent-color); border-radius: 5px; }
+        .price-slider-container input[type="range"] { position: absolute; width: 100%; height: 5px; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+        input[type="range"]::-webkit-slider-thumb { height: 15px; width: 15px; border-radius: 50%; background: var(--accent-color); border: 2px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.2); pointer-events: auto; -webkit-appearance: none; appearance: none; cursor: pointer; }
+        input[type="range"]::-moz-range-thumb { height: 15px; width: 15px; border-radius: 50%; background: var(--accent-color); border: 2px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.2); pointer-events: auto; -moz-appearance: none; appearance: none; cursor: pointer; }
+
+        .product-grid-wrapper { flex: 1; }
+        .mobile-filter-trigger { display: block; width: 100%; padding: 12px; background-color: var(--primary-color); color: white; border: none; border-radius: var(--border-radius); font-size: 1rem; font-weight: 600; margin-bottom: 1.5rem; }
+        .apply-filters-btn { display: none; width: 100%; padding: 12px; margin-top: 1.5rem; background-color: var(--accent-color); color: var(--primary-color); border: none; border-radius: var(--border-radius); font-size: 1rem; font-weight: 600; }
+        
+        /* --- Product Grid --- */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .product-card {
+            background: var(--card-bg); border-radius: var(--border-radius); box-shadow: var(--shadow);
+            overflow: hidden; text-align: center; display: flex; flex-direction: column;
+            animation: fadeIn 0.5s ease-in-out; position: relative;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); }
+        .product-image-container { position: relative; }
+        .product-image { width: 100%; height: 220px; object-fit: cover; cursor: pointer; }
+        .product-info { padding: 1rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: #888; margin-bottom: 0.5rem; text-transform: uppercase; }
+        .product-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .product-price { font-size: 1.1rem; color: var(--accent-color); font-weight: 700; margin-bottom: 1rem; }
+        .add-to-cart-btn { background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 50px; font-weight: 600; transition: background-color 0.3s ease; width: 100%; }
+        
+        /* NEW: Add to Cart Feedback Style */
+        .add-to-cart-btn.added {
+            background-color: var(--success-color);
+            cursor: default;
+        }
+
+        .favorite-btn {
+            position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.7);
+            border: none; border-radius: 50%; width: 40px; height: 40px; display: flex;
+            justify-content: center; align-items: center; backdrop-filter: blur(2px);
+        }
+        .favorite-btn svg { width: 24px; height: 24px; stroke: var(--primary-color); stroke-width: 2; fill: none; transition: fill 0.3s, stroke 0.3s; }
+        .favorite-btn.active svg { fill: var(--danger-color); stroke: var(--danger-color); }
+        
+        /* --- Shared Overlay & Panel Styles --- */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5); z-index: 1200;
+            opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .overlay.open { opacity: 1; visibility: visible; }
+        .side-panel {
+            position: fixed; top: 0; right: 0; width: 100%; max-width: 450px; height: 100%;
+            background-color: var(--card-bg); box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+            transform: translateX(100%); transition: transform 0.4s ease-in-out;
+            display: flex; flex-direction: column;
+        }
+        .overlay.open .side-panel { transform: translateX(0); }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-bottom: 1px solid #eee; }
+        .panel-header h3 { font-size: 1.5rem; }
+        .panel-close { font-size: 2.5rem; cursor: pointer; color: #aaa; line-height: 1; }
+        .panel-body { flex-grow: 1; overflow-y: auto; padding: 1.5rem; }
+        
+        /* --- Quick View Panel Specifics --- */
+        .qv-image { width: 100%; border-radius: var(--border-radius); margin-bottom: 1.5rem; }
+        .qv-name { font-size: 2rem; margin-bottom: 1rem; }
+        .qv-price { font-size: 1.5rem; color: var(--accent-color); font-weight: 700; margin-bottom: 1.5rem; }
+        .qv-description { margin-bottom: 2rem; }
+
+        /* --- Cart Panel Specifics --- */
+        .cart-items .empty-cart { text-align: center; color: #888; margin-top: 3rem; }
+        .cart-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+        .cart-item-img { width: 80px; height: 80px; object-fit: cover; border-radius: var(--border-radius); }
+        .cart-item-details { flex-grow: 1; }
+        .cart-item-name { font-weight: 600; margin-bottom: 0.25rem; }
+        .cart-item-price { color: #888; margin-bottom: 0.5rem; }
+        .cart-item-actions { display: flex; justify-content: space-between; align-items: center; }
+        .quantity-control { display: flex; align-items: center; gap: 0.5rem; }
+        .quantity-control button { width: 25px; height: 25px; border: 1px solid #ddd; background: #fff; border-radius: 4px; }
+        .remove-item-btn { color: var(--danger-color); background: none; border: none; font-size: 0.9rem; text-decoration: underline; }
+        .cart-footer { padding: 1.5rem; border-top: 1px solid #eee; margin-top: auto; }
+        .cart-total { display: flex; justify-content: space-between; font-size: 1.2rem; margin-bottom: 1rem; }
+        .cart-total span { font-weight: 700; }
+        .checkout-btn { width: 100%; }
+        
+        /* --- Responsive Design --- */
+        @media (min-width: 992px) {
+            .hamburger-icon { display: none; }
+            .main-nav { display: block; }
+            .mobile-filter-trigger { display: none; }
+            .filter-sidebar { display: block; }
+        }
+        @media (max-width: 991px) {
+            .filter-sidebar {
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--secondary-color);
+                z-index: 1300; transform: translateX(-100%); transition: transform 0.4s ease-in-out;
+                overflow-y: auto; padding: 4rem 1.5rem 1.5rem 1.5rem; display: block;
+            }
+            .filter-sidebar.open { transform: translateX(0); }
+            .filter-sidebar .close-filters { position: absolute; top: 15px; right: 20px; font-size: 2.5rem; cursor: pointer; color: var(--primary-color); display: block; }
+            .apply-filters-btn { display: block; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.5rem; }
+            .side-panel { max-width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="#" class="logo">Chasma Pasal</a>
+        <nav class="main-nav">
+            <ul><li><a href="#products">Collection</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul>
+        </nav>
+        <div class="header-controls">
+            <div class="cart-icon" id="cart-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.658-.463 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+            <div class="hamburger-icon" id="hamburger-icon"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav">
+        <div class="close-icon" id="close-icon">&times;</div>
+        <ul><li><a href="#products">Collection</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Clarity in Every Ray</h1>
+            <p>Discover handcrafted eyewear designed for the modern spirit. Uncompromising quality, timeless style.</p>
+            <a href="#products" class="cta-button">Shop The Collection</a>
+        </section>
+
+        <section class="favorites-section" id="favorites-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Your Favorites</h2>
+                <div class="product-grid" id="favorites-grid"></div>
+            </div>
+        </section>
+
+        <section class="product-section" id="products">
+            <div class="container">
+                <h2 class="section-title">Our Collection</h2>
+                <div class="product-layout">
+                    <aside class="filter-sidebar" id="filter-sidebar">
+                        <div class="close-filters" id="close-filters">&times;</div>
+                        <div class="filter-group"><h3>Search</h3><input type="text" id="search-input" placeholder="e.g. Aviator"></div>
+                        <div class="filter-group"><h3>Category</h3><div id="category-filters"></div></div>
+                        <div class="filter-group"><h3>Brand</h3><div id="brand-filters"></div></div>
+                        <div class="filter-group">
+                            <h3>Price Range</h3>
+                            <div class="price-input-container">
+                                <span id="min-price-value">Rs. 0</span>
+                                <span id="max-price-value">Rs. 50,000</span>
+                            </div>
+                            <div class="price-slider-container">
+                                <div class="price-slider-fill" id="price-slider-fill"></div>
+                                <input type="range" id="min-price-range" min="0" max="50000" value="0" step="100">
+                                <input type="range" id="max-price-range" min="0" max="50000" value="50000" step="100">
+                            </div>
+                        </div>
+                        <button class="apply-filters-btn" id="apply-filters-btn">Apply Filters</button>
+                    </aside>
+                    <div class="product-grid-wrapper">
+                         <button class="mobile-filter-trigger" id="mobile-filter-trigger">Show Filters</button>
+                        <div class="product-grid" id="product-grid-container"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer" style="text-align: center; padding: 2rem 0; background-color: var(--card-bg); margin-top: 2rem;">
+        <p>&copy; 2024 Chasma Pasal. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Quick View Panel -->
+    <div class="overlay" id="quick-view-overlay">
+        <div class="side-panel">
+            <div class="panel-header">
+                <h3>Details</h3>
+                <div class="panel-close" id="qv-close">&times;</div>
+            </div>
+            <div class="panel-body">
+                <img src="" alt="Product" class="qv-image" id="qv-image">
+                <h2 class="qv-name" id="qv-name"></h2>
+                <p class="qv-price" id="qv-price"></p>
+                <p class="qv-description" id="qv-description"></p>
+                <!-- Changed button class to match product card button -->
+                <button class="cta-button add-to-cart-btn" id="qv-add-to-cart-btn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Panel -->
+    <div class="overlay" id="cart-overlay">
+        <div class="side-panel">
+            <div class="panel-header">
+                <h3>Your Cart</h3>
+                <div class="panel-close" id="cart-close">&times;</div>
+            </div>
+            <div class="panel-body cart-items" id="cart-items-container">
+                <!-- Cart items are dynamically inserted here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total:</strong>
+                    <span id="cart-total-price">Rs. 0</span>
+                </div>
+                <button class="cta-button checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const products = [
+            { id: 1, name: 'Aviator Classic', price: 4599, brand: 'SunRay', category: 'unisex', size: 'Medium', image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800', description: 'The timeless classic. Sleek metal frame and polarized lenses.' },
+            { id: 2, name: 'Wayfarer Urban', price: 2950, brand: 'Vista', category: 'men', size: 'Medium', image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800', description: 'A modern take on a retro style. Bold frame makes a statement.' },
+            { id: 3, name: 'Round Metal', price: 3450, brand: 'Lumo', category: 'unisex', size: 'Small', image: 'https://images.unsplash.com/photo-1620138445733-96d7a7a13d38?w=800', description: 'Iconic and effortlessly cool. Lightweight with adjustable nose pads.' },
+            { id: 4, name: 'Clubmaster Bold', price: 5750, brand: 'SunRay', category: 'men', size: 'Large', image: 'https://images.unsplash.com/photo-1610136649349-06d446d4f666?w=800', description: 'A sharp, intellectual look with a sophisticated vintage feel.' },
+            { id: 5, name: 'Cat Eye Chic', price: 3350, brand: 'Vista', category: 'women', size: 'Medium', image: 'https://images.unsplash.com/photo-1593341890334-45e7f348a230?w=800', description: 'Elegant and glamorous, this cat-eye frame adds a touch of Hollywood flair.' },
+            { id: 6, name: 'Sport Wrap', price: 8999, brand: 'Aero', category: 'men', size: 'Large', image: 'https://images.unsplash.com/photo-1589782181651-352b212a4729?w=800', description: 'Designed for performance. Lightweight, durable, and provides maximum coverage.' },
+            { id: 7, name: 'Oversized Glam', price: 6500, brand: 'Lumo', category: 'women', size: 'Large', image: 'https://images.unsplash.com/photo-1508197149814-0cc0d436b45a?w=800', description: 'Make a bold statement with these oversized frames for a chic, mysterious look.' },
+            { id: 8, name: 'Minimalist Frame', price: 1299, brand: 'Aero', category: 'unisex', size: 'Small', image: 'https://images.unsplash.com/photo-1563234241-985460212059?w=800', description: 'Simple, clean lines for the modern minimalist. Ultra-light and comfortable.' },
+            { id: 9, name: 'Hexagonal Flat', price: 7200, brand: 'SunRay', category: 'unisex', size: 'Medium', image: 'https://images.unsplash.com/photo-1555952494-033842c54623?w=800', description: 'A unique geometric shape for a standout, contemporary look.' },
+            { id: 10, name: 'Vintage Square', price: 2499, brand: 'Vista', category: 'women', size: 'Large', image: 'https://images.unsplash.com/photo-1577292196024-5f5c641d34a5?w=800', description: 'A throwback to 70s fashion with a bold, oversized square frame.' },
+        ];
+
+        let favorites = [];
+        let cart = [];
+
+        const productGrid = document.getElementById('product-grid-container');
+        const favoritesGrid = document.getElementById('favorites-grid');
+        const favoritesSection = document.getElementById('favorites-section');
+        const cartIcon = document.getElementById('cart-icon');
+        const cartCountEl = document.getElementById('cart-count');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartCloseBtn = document.getElementById('cart-close');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalPriceEl = document.getElementById('cart-total-price');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const searchInput = document.getElementById('search-input');
+        const categoryFiltersEl = document.getElementById('category-filters');
+        const brandFiltersEl = document.getElementById('brand-filters');
+        const minPriceSlider = document.getElementById('min-price-range');
+        const maxPriceSlider = document.getElementById('max-price-range');
+        const minPriceValueEl = document.getElementById('min-price-value');
+        const maxPriceValueEl = document.getElementById('max-price-value');
+        const priceSliderFill = document.getElementById('price-slider-fill');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const mobileNav = document.getElementById('mobile-nav');
+        const closeIcon = document.getElementById('close-icon');
+        const filterSidebar = document.getElementById('filter-sidebar');
+        const mobileFilterTrigger = document.getElementById('mobile-filter-trigger');
+        const closeFiltersBtn = document.getElementById('close-filters');
+        const applyFiltersBtn = document.getElementById('apply-filters-btn');
+        const qvOverlay = document.getElementById('quick-view-overlay');
+        const qvCloseBtn = document.getElementById('qv-close');
+        const qvAddToCartBtn = document.getElementById('qv-add-to-cart-btn');
+
+        const formatCurrency = (number) => `Rs. ${number.toLocaleString('en-NP')}`;
+        const getProductById = (id) => products.find(p => p.id === parseInt(id));
+
+        const saveFavorites = () => localStorage.setItem('chasmaPasalFavorites', JSON.stringify(favorites));
+        const loadFavorites = () => JSON.parse(localStorage.getItem('chasmaPasalFavorites')) || [];
+        const saveCart = () => localStorage.setItem('chasmaPasalCart', JSON.stringify(cart));
+        const loadCart = () => JSON.parse(localStorage.getItem('chasmaPasalCart')) || [];
+
+        function renderProducts(productsToDisplay, container) {
+            container.innerHTML = '';
+            if (productsToDisplay.length === 0) {
+                container.innerHTML = (container === productGrid) 
+                    ? '<p style="grid-column: 1 / -1; text-align: center;">No sunglasses match your criteria.</p>'
+                    : '<p style="grid-column: 1 / -1; text-align: center;">You have no favorite items yet.</p>';
+                return;
+            }
+            productsToDisplay.forEach(product => {
+                const isFavorite = favorites.includes(product.id);
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image" data-id="${product.id}">
+                        <button class="favorite-btn ${isFavorite ? 'active' : ''}" data-id="${product.id}" aria-label="Toggle Favorite">
+                            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <div class="product-meta"><span>${product.brand}</span><span>${product.size}</span></div>
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="product-price">${formatCurrency(product.price)}</p>
+                        </div>
+                        <button class="add-to-cart-btn" data-id="${product.id}">Add to Cart</button>
+                    </div>`;
+                container.appendChild(card);
+            });
+        }
+
+        function renderFavorites() {
+            const favoriteProducts = products.filter(p => favorites.includes(p.id));
+            if (favoriteProducts.length > 0) {
+                favoritesSection.style.display = 'block';
+                renderProducts(favoriteProducts, favoritesGrid);
+            } else {
+                favoritesSection.style.display = 'none';
+            }
+        }
+        
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                cart.forEach(cartItem => {
+                    const product = getProductById(cartItem.id);
+                    if (!product) return;
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'cart-item';
+                    itemEl.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <p class="cart-item-name">${product.name}</p>
+                            <p class="cart-item-price">${formatCurrency(product.price)}</p>
+                            <div class="cart-item-actions">
+                                <div class="quantity-control">
+                                    <button data-id="${product.id}" data-action="decrease">-</button>
+                                    <span>${cartItem.quantity}</span>
+                                    <button data-id="${product.id}" data-action="increase">+</button>
+                                </div>
+                                <button class="remove-item-btn" data-id="${product.id}">Remove</button>
+                            </div>
+                        </div>`;
+                    cartItemsContainer.appendChild(itemEl);
+                });
+            }
+            updateCartSummary();
+        }
+
+        function updateCartSummary() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => {
+                const product = getProductById(item.id);
+                return sum + (product ? product.price * item.quantity : 0);
+            }, 0);
+            
+            cartCountEl.textContent = totalItems;
+            cartTotalPriceEl.textContent = formatCurrency(totalPrice);
+        }
+        
+        // --- NEW: Add to Cart Feedback Function ---
+        function showAddToCartFeedback(button) {
+            if (!button) return;
+            const originalText = button.innerHTML;
+            button.classList.add('added');
+            button.innerHTML = '&#10003; Added!';
+            button.disabled = true;
+
+            setTimeout(() => {
+                button.classList.remove('added');
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 2000); // Revert after 2 seconds
+        }
+
+        function toggleFavorite(productId) {
+            const id = parseInt(productId);
+            const index = favorites.indexOf(id);
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(id);
+            }
+            saveFavorites();
+            rerenderAll();
+        }
+        
+        // MODIFIED: Accepts the button element for feedback
+        function addToCart(productId, buttonElement) {
+            const id = parseInt(productId);
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ id: id, quantity: 1 });
+            }
+            saveCart();
+            renderCart();
+            showAddToCartFeedback(buttonElement); // Trigger feedback
+        }
+
+        function updateCartQuantity(productId, action) {
+            const id = parseInt(productId);
+            const cartItem = cart.find(item => item.id === id);
+            if (!cartItem) return;
+
+            if (action === 'increase') {
+                cartItem.quantity++;
+            } else if (action === 'decrease') {
+                cartItem.quantity--;
+                if (cartItem.quantity <= 0) {
+                    removeFromCart(id);
+                    return;
+                }
+            }
+            saveCart();
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            const id = parseInt(productId);
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            renderCart();
+        }
+
+        function applyFilters() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const minPrice = parseInt(minPriceSlider.value);
+            const maxPrice = parseInt(maxPriceSlider.value);
+            const selectedCats = Array.from(categoryFiltersEl.querySelectorAll('input:checked')).map(cb => cb.value);
+            const selectedBrands = Array.from(brandFiltersEl.querySelectorAll('input:checked')).map(cb => cb.value);
+            
+            const filtered = products.filter(p => {
+                const searchMatch = p.name.toLowerCase().includes(searchTerm) || p.brand.toLowerCase().includes(searchTerm);
+                const priceMatch = p.price >= minPrice && p.price <= maxPrice;
+                const catMatch = selectedCats.length === 0 || selectedCats.includes(p.category);
+                const brandMatch = selectedBrands.length === 0 || selectedBrands.includes(p.brand);
+                return searchMatch && priceMatch && catMatch && brandMatch;
+            });
+            renderProducts(filtered, productGrid);
+        }
+
+        function rerenderAll() {
+            applyFilters();
+            renderFavorites();
+        }
+
+        hamburgerIcon.addEventListener('click', () => mobileNav.classList.add('open'));
+        closeIcon.addEventListener('click', () => mobileNav.classList.remove('open'));
+        mobileNav.addEventListener('click', (e) => (e.target.tagName === 'A') && mobileNav.classList.remove('open'));
+
+        mobileFilterTrigger.addEventListener('click', () => filterSidebar.classList.add('open'));
+        closeFiltersBtn.addEventListener('click', () => filterSidebar.classList.remove('open'));
+        applyFiltersBtn.addEventListener('click', () => {
+            applyFilters();
+            filterSidebar.classList.remove('open');
+        });
+
+        cartIcon.addEventListener('click', () => cartOverlay.classList.add('open'));
+        cartCloseBtn.addEventListener('click', () => cartOverlay.classList.remove('open'));
+        cartOverlay.addEventListener('click', (e) => e.target === cartOverlay && cartOverlay.classList.remove('open'));
+        cartItemsContainer.addEventListener('click', e => {
+            const target = e.target;
+            const productId = target.dataset.id;
+            if (!productId) return;
+
+            if (target.matches('.remove-item-btn')) {
+                removeFromCart(productId);
+            } else if (target.matches('[data-action]')) {
+                updateCartQuantity(productId, target.dataset.action);
+            }
+        });
+
+        function openQuickView(productId) {
+            const product = getProductById(productId);
+            if (!product) return;
+            document.getElementById('qv-image').src = product.image;
+            document.getElementById('qv-name').textContent = product.name;
+            document.getElementById('qv-price').textContent = formatCurrency(product.price);
+            document.getElementById('qv-description').textContent = product.description;
+            qvAddToCartBtn.dataset.id = product.id;
+            qvOverlay.classList.add('open');
+        }
+        qvCloseBtn.addEventListener('click', () => qvOverlay.classList.remove('open'));
+        qvOverlay.addEventListener('click', e => e.target === qvOverlay && qvOverlay.classList.remove('open'));
+        
+        // MODIFIED: Passes the button to the addToCart function
+        qvAddToCartBtn.addEventListener('click', e => {
+            addToCart(e.target.dataset.id, e.target);
+            setTimeout(() => qvOverlay.classList.remove('open'), 1000); // Close after a short delay
+        });
+        
+        document.body.addEventListener('click', e => {
+            const target = e.target;
+            const cardButton = target.closest('[data-id]');
+            if (!cardButton) return;
+            
+            const productId = cardButton.dataset.id;
+            if (cardButton.matches('.favorite-btn')) {
+                toggleFavorite(productId);
+            } else if (cardButton.matches('.add-to-cart-btn')) {
+                addToCart(productId, cardButton); // Pass the clicked button
+            } else if (cardButton.matches('.product-image')) {
+                openQuickView(productId);
+            }
+        });
+
+        function setupPriceSlider() {
+            const minGap = 1000;
+            const updateSliderFill = () => {
+                const minPos = (minPriceSlider.value / minPriceSlider.max) * 100;
+                const maxPos = (maxPriceSlider.value / maxPriceSlider.max) * 100;
+                priceSliderFill.style.left = `${minPos}%`;
+                priceSliderFill.style.width = `${maxPos - minPos}%`;
+            };
+            const updateValues = () => {
+                minPriceValueEl.textContent = formatCurrency(parseInt(minPriceSlider.value));
+                maxPriceValueEl.textContent = formatCurrency(parseInt(maxPriceSlider.value));
+            };
+            minPriceSlider.addEventListener('input', () => {
+                if (parseInt(maxPriceSlider.value) - parseInt(minPriceSlider.value) < minGap) {
+                    minPriceSlider.value = parseInt(maxPriceSlider.value) - minGap;
+                }
+                updateValues();
+                updateSliderFill();
+            });
+            maxPriceSlider.addEventListener('input', () => {
+                if (parseInt(maxPriceSlider.value) - parseInt(minPriceSlider.value) < minGap) {
+                    maxPriceSlider.value = parseInt(minPriceSlider.value) + minGap;
+                }
+                updateValues();
+                updateSliderFill();
+            });
+            [minPriceSlider, maxPriceSlider].forEach(slider => {
+                if(window.innerWidth > 991) {
+                    slider.addEventListener('change', applyFilters);
+                }
+            });
+            updateValues();
+            updateSliderFill();
+        }
+
+        function initializeApp() {
+            favorites = loadFavorites();
+            cart = loadCart();
+            
+            const categories = [...new Set(products.map(p => p.category))];
+            categoryFiltersEl.innerHTML = categories.map(cat => `<label><input type="checkbox" value="${cat}"> ${cat.charAt(0).toUpperCase() + cat.slice(1)}</label>`).join('');
+            const brands = [...new Set(products.map(p => p.brand))];
+            brandFiltersEl.innerHTML = brands.map(brand => `<label><input type="checkbox" value="${brand}"> ${brand}</label>`).join('');
+
+            if(window.innerWidth > 991) {
+                searchInput.addEventListener('input', applyFilters);
+                [categoryFiltersEl, brandFiltersEl].forEach(el => el.addEventListener('change', applyFilters));
+            }
+            
+            setupPriceSlider();
+            renderCart();
+            rerenderAll();
+        }
+
+        initializeApp();
+    });
+    </script>
+</body>
+</html>
